@@ -1,0 +1,32 @@
+{
+  "title": "Business Metrics - Java Microservices",
+  "uid": "business-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1, "title": "Orders Created / min", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "description": "Requires a custom Micrometer counter (e.g. orders_created_total) in order-service.",
+      "targets": [{ "expr": "sum(rate(orders_created_total[1m])) * 60" }]
+    },
+    {
+      "id": 2, "title": "Payment Success Rate", "type": "gauge",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "description": "Requires custom counters payments_authorized_total / payments_total in payment-service.",
+      "targets": [{ "expr": "sum(rate(payments_authorized_total[15m])) / sum(rate(payments_total[15m]))" }]
+    },
+    {
+      "id": 3, "title": "Inventory Reservation Failures", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "description": "Requires a custom counter inventory_reservation_failed_total in inventory-service.",
+      "targets": [{ "expr": "sum(rate(inventory_reservation_failed_total[5m])) by (sku)" }]
+    },
+    {
+      "id": 4, "title": "Saga Completion Rate", "type": "gauge",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "description": "Requires custom counters saga_completed_total / saga_started_total in order-service.",
+      "targets": [{ "expr": "sum(rate(saga_completed_total[15m])) / sum(rate(saga_started_total[15m]))" }]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Kafka - Java Microservices",
+  "uid": "kafka-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1, "title": "Consumer Lag by Group", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(kafka_consumer_fetch_manager_records_lag_max) by (application, spring_id)" }]
+    },
+    {
+      "id": 2, "title": "Records Consumed Rate", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(kafka_consumer_fetch_manager_records_consumed_total[5m])) by (application)" }]
+    },
+    {
+      "id": 3, "title": "Producer Send Rate", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum(rate(kafka_producer_record_send_total[5m])) by (application)" }]
+    },
+    {
+      "id": 4, "title": "Producer Error Rate", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [{ "expr": "sum(rate(kafka_producer_record_error_total[5m])) by (application)" }]
+    }
+  ]
+}

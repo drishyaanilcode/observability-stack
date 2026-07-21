@@ -1,0 +1,20 @@
+name: Validate Configs
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Prometheus config
+        run: |
+          docker run --rm -v "$PWD/prometheus:/etc/prometheus" prom/prometheus:v2.53.0 \
+            promtool check config /etc/prometheus/prometheus.yml
+      - name: Validate Prometheus alert rules
+        run: |
+          docker run --rm -v "$PWD/prometheus:/etc/prometheus" prom/prometheus:v2.53.0 \
+            promtool check rules /etc/prometheus/alert_rules.yml
+      - name: Validate docker-compose syntax
+        run: docker compose -f docker-compose.yml config -q

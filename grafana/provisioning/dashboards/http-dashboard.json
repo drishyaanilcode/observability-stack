@@ -1,0 +1,32 @@
+{
+  "title": "HTTP - Java Microservices",
+  "uid": "http-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1, "title": "Latency p50 / p95 / p99", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(http_server_requests_seconds_bucket[5m])) by (le, application))", "legendFormat": "p50 {{application}}" },
+        { "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le, application))", "legendFormat": "p95 {{application}}" },
+        { "expr": "histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket[5m])) by (le, application))", "legendFormat": "p99 {{application}}" }
+      ]
+    },
+    {
+      "id": 2, "title": "Requests per Second", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count[5m])) by (application)" }]
+    },
+    {
+      "id": 3, "title": "Error Rate (5xx)", "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m])) by (application)" }]
+    },
+    {
+      "id": 4, "title": "Status Code Breakdown", "type": "piechart",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [{ "expr": "sum(rate(http_server_requests_seconds_count[5m])) by (status)" }]
+    }
+  ]
+}
